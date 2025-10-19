@@ -1,0 +1,227 @@
+{
+  "main": {
+    "id": "546e7d85e5989675",
+    "type": "split",
+    "children": [
+      {
+        "id": "741e67e331fb5e75",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5d02f562bcf2f3b6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Finite-state machine.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Finite-state machine"
+            }
+          },
+          {
+            "id": "0388e2836d183ec1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "TCP.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "TCP"
+            }
+          },
+          {
+            "id": "ef050e4c395110d3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Finite-state machine.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Finite-state machine"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "49a4e9d43fffefeb",
+    "type": "split",
+    "children": [
+      {
+        "id": "a1b7767ccbf234d4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fa9d60f4f35dca66",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4eda08bd234087b2",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "2e5fdaa54911d13f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "right": {
+    "id": "dc4368393f178be1",
+    "type": "split",
+    "children": [
+      {
+        "id": "d6de1b1436b193b0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4884b4dd0d498bd9",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Untitled.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Untitled"
+            }
+          },
+          {
+            "id": "3bbee000d9383dbd",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Untitled.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Untitled"
+            }
+          },
+          {
+            "id": "10b0c3d1badea331",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d812876dc8e77ac3",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Untitled.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Untitled"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "ef050e4c395110d3",
+  "lastOpenFiles": [
+    "Finite-state machine.md",
+    "TCP.md",
+    "FQ2.md",
+    "Untitled.md",
+    "DNS.md",
+    "P2P.md",
+    "IMAP.md",
+    "Screenshot 2025-10-09 at 08.49.27.png",
+    "POP3.md",
+    "E-mail.md",
+    "Application Layer.md",
+    "Files.base",
+    "SMTP.md",
+    "Transport Layer.md",
+    "Packet Switching.md",
+    "[Finite-state machine -- FSM.md",
+    "Screenshot 2025-09-30 at 19.13.28.png",
+    "Screenshot 2025-09-30 at 18.55.34.png",
+    "Screenshot 2025-09-30 at 18.54.42.png",
+    "2",
+    "Welcome.md"
+  ]
+}
