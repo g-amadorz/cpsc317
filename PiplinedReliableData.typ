@@ -165,3 +165,53 @@
 
 - In GBN, the sender is allowed to transmit multiple packets (when available) without waiting for acknowledgements, but is constrained
   to have a maximum number of $N$ unacknowledged packets in the pipeline.
+
+- Now imagine, from the sender's perspective, its view of the range of sequence numbers. GBN itself can be classified as a sliding-window protocol, meaning
+  that, imagine we have a range of sequence numbers, with _base_ pointing to the sequence number of the oldest unacknowledged packet. Next to it we have _nextseqnum_ the smallest
+  unused sequence number, call the range between _base_ and _nextseqnum_, _N_. We can say that numbers from [0, _base_ - 1] are acknowledged and the range [_base_, _nextseqnum_] are packets that have been sent
+  but not acknowledged yet. Finally, we can call the range [_nextseqnum_, _base_ - _N_ - 1] to be designated for packets that can be sent immdiately, think of this as an emergency reservation in case the top layer sends data.
+
+- Details of GBN
+
+  - When a a packet send is invocated from above, our sender must check if there are _N_ ourstanding, unacknowledged packets. If the window has space we create a packet and send it. If our window is full, the sender sends
+    data back to the upper later.
+
+  - In the GBN protocol an ACK for a packet with a sequence number _n_ is taken to be a cumulative acknowledgement, meaning that this packet, because of the sequence in which packets must be acknowledged, means that all
+    packets with a sequence number up to and including _n_ have been correctly recieved at the received.
+
+  - In timeouts, GBN, similar to the stop-and-wait protocol, uses a timer to recover from lost data or acknowledgement packets. If a timeout occurs, our sender will simply send all packets have been sent previously yet have not been acknowledged.
+    Our sender uses a single timer, which can be thought of as a timer for the oldest transmitted but not yet acknowledged packet. So it's a timer to ensure that the sender is constantly receiving ACKs, when an ACK is received the timer is paused
+    and when there are no ourstanding packets the timer is stopped.
+
+  - The receiver's actions are simple. If a packet with a sequence number _n_ is received correctly and in order, the receiver sends back an ACK for the packet. In any other case, the receiver discards the packets and resends an ACK for the most recently
+    received in-order packet. Note that since packets are delivered one at a time to the upper layer, if packet _k_ has been received and delivered then all packets with a sequence number less than _k_ have also been delivered. We also just discard packets
+    arrive out of order due to the nature of our sender's retransmission, it will just send back the entire range of packets specified by the ACK sent by the receiver which specifies the last correctly received packet.
+
+
+
+== Selective Repeat (SR)
+- The bad thing about GBN is that, while it allows the sender to use potentially max out its utilization, a simple packet error can cause many packets to be retransmitted, some unnecessarily. As the probalility of channel errors increases, the pipeline
+  can become filled with these unnecessary retransmissions. Selective repeat avoids unnecessary retransmissions by having the sender retransmit only rhose packets that it suspects were received in error at the receiver.
+- So SR requires that the sender retransmits individual packets suspected to be received in error. This requires the receiver to individually acknowledge correctly received packets. In this protocol we will use a window size of _N_ to limit
+  the amount of outstanding packets. However in this implementation, there are packets that have been acknowledged in the window. The SR receiver will acknowledge a correctly received packet regardless if it is out of order or not. Packets received out of order
+  are buffered by th receiver until the missing packets (lower sequence number) are received, then the whole chunk of packets is passed to the upper-layer.
+
+- Details for SR sender
+
+  - Data is received from above. When the data is received, the sender checks the next available sequence number for the packet. If the sequence number is within the window _N_ then a packet is created and sent
+    otherwise the packet is buffered or sent back to the upper-layer.
+
+  - If a timeout occurs, a timer is also used to protect SR against lost packets. However, each packet must now have its own logical timer, since only a single packet will be transmitted on timeout. So now each indici
+    packet has its own timer to check for timeout.
+
+
+  - When an ACK is received, the SR sender marks that packet as acknowledged, provided that it is in the window. If the packets sequence number is equal to the base of the window _N_, the window base
+    is moved forward to the unacknowledged packet with the smallest sequence number, meaning that a window can move forward by more than one sequence number in the case that multiple packets in the window have been acknowledged.
+    Now that window moves, all the packets that were deemed to have sequence number too high for the window are transmitted.
+
+- Details for SR receiver
+
+  - If a packet with a sequence number within the receiver's window is correctly received, a selective ACK is returned to the sender. If the packet is a new one, it is buffered
+
+
+
